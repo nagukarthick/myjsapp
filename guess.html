@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="guess.css" />
+    <script defer src="script.js"></script>
+    <title>guessmy number</title>
+    <style>
+      h1 {
+        text-align: center;
+        margin-top: 42px;
+        font-size: 40px;
+      }
+      body {
+        background-color: #99e9f2;
+      }
+      .again-btn {
+        position: absolute;
+        top: 10px;
+        left: 50px;
+        display: inline-block;
+        padding: 12px 32px;
+        font-size: 20px;
+        border: none;
+        background-color: #555;
+        color: aliceblue;
+      }
+
+      header {
+        position: relative;
+        max-width: 1200px;
+        margin: 0 auto;
+        height: 40vh;
+      }
+      .between {
+        position: absolute;
+        top: -20px;
+        right: 20px;
+        font-size: 28px;
+        color: black;
+      }
+      .start {
+        margin-bottom: 40px;
+        font-size: 40px;
+      }
+      .guess-sec {
+        max-width: 1300px;
+        display: flex;
+        justify-content: center;
+      }
+      .check-btn {
+        display: inline-block;
+        font-size: 20px;
+        border: none;
+        background-color: #555;
+        color: aliceblue;
+        width: 35%;
+        padding: 12px 0px;
+      }
+      .guess-num {
+        font-size: 40px;
+        padding-left: 20px;
+      }
+      input {
+        width: 30%;
+        padding: 20px 0px;
+      }
+      .guess-left {
+        flex-wrap: wrap;
+        flex-direction: column;
+        display: flex;
+        gap: 12px;
+        padding: 40px 20px;
+      }
+      .guess-right {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button class="again-btn">Again</button>
+      <h1>Guess My Number</h1>
+      <p class="between">Between (1 and 20)</p>
+    </header>
+    <div class="guess-sec">
+      <div class="guess-left">
+        <input type="number" class="guess-num" />
+        <button class="check-btn">check</button>
+      </div>
+      <div class="guess-right">
+        <p class="start">🎈<span class="output">start Guessing</span></p>
+        <p>💯 Gamescore:<span class="score">20</span></p>
+        <p>⚡High score:<span class="highscore">0</span></p>
+      </div>
+    </div>
+  </body>
+  <script>
+    "use strict";
+    /*console.log(document.querySelector(".start").textContent);
+document.querySelector(".start").textContent = "right answer";
+document.querySelector(".score").textContent = 25;
+document.querySelector(".highscore").textContent = 10;
+document.querySelector(".guess-num").value = 29;
+console.log(document.querySelector(".guess-num").value);
+**/
+    const secretnumber = Math.trunc(Math.random() * 20) + 1;
+    let newscore = 20;
+    let highscore = 0;
+    document.querySelector(".check-btn").addEventListener("click", function () {
+      const outcome = Number(document.querySelector(".guess-num").value);
+      //Entry level of the game//
+      if (!outcome) {
+        document.querySelector(".start").textContent = "Enter number";
+      }
+      //Guess is high//
+      else if (outcome > secretnumber) {
+        document.querySelector(".start").textContent = "Too High";
+        newscore = newscore - 1;
+        document.querySelector(".score").textContent = newscore;
+      }
+      //Guess is very low//
+      else if (outcome < secretnumber) {
+        document.querySelector(".start").textContent = "Too Low";
+        newscore = newscore - 1;
+        document.querySelector(".score").textContent = newscore;
+      }
+      //Guess is Correct and player will win //
+      else if (outcome === secretnumber) {
+        document.querySelector(".start").textContent = "🎉✨CorrectNumber🎈🎉";
+        document.querySelector("body").style.backgroundColor = "#60b347";
+        if (newscore > highscore) {
+          highscore = newscore;
+          document.querySelector(".highscore").textContent = newscore;
+        }
+      }
+    });
+    //reset//
+    document.querySelector(".again-btn").addEventListener("click", function () {
+      document.querySelector(".start").textContent = "Start Guessing";
+      document.querySelector(".score").textContent = 20;
+      document.querySelector(".highscore").textContent = 0;
+      document.querySelector(".guess-num").value = "";
+      document.querySelector("body").style.backgroundColor = "#99e9f2";
+    });
+  </script>
+</html>

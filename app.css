@@ -1,0 +1,189 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: sans-serif;
+}
+.header {
+  padding: 20px;
+  background-color: #f1f3f5;
+  position: sticky; /* Makes it stick when scrolling */
+  top: 0;
+  z-index: 1000;
+}
+.js {
+  background-color: #9775fa;
+  border-radius: 50%;
+  padding: 12px 10px;
+  color: white;
+  font-size: 20px;
+}
+.navbar {
+  display: flex;
+  padding: 24px 20px;
+  position: relative;
+}
+.navlinks {
+  display: flex;
+  gap: 12px;
+  flex: 0 0 40%;
+}
+.navlinks li {
+  list-style: none;
+}
+
+.navlink {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+
+  padding: 12px;
+  border-radius: 2px;
+  letter-spacing: 1.3px;
+}
+.navlink:hover {
+  background-color: #9775fa;
+  color: white;
+}
+.first {
+  background-color: #9775fa;
+  letter-spacing: 1.3px;
+  color: white;
+}
+
+.drop-icon {
+  margin-left: 12px;
+}
+.logoprojects p {
+  font-size: 28px;
+  margin-left: 24px;
+}
+.logoprojects {
+  flex: 0 0 40%;
+}
+
+.btnsec {
+  flex: 0 0 5%;
+}
+
+.btn {
+  position: absolute;
+  right: 0%;
+  top: 0%;
+  padding: 12px 20px;
+  border-radius: 2px;
+  letter-spacing: 1.3px;
+  background-color: #9775fa;
+  color: white;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  margin-top: 10px;
+}
+/****apps***/
+.clickmebtn a {
+  text-decoration: none;
+}
+.sec-heading {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 32px;
+  color: #9775fa;
+  font-weight: 700;
+  margin-top: 80px;
+}
+.apps-section {
+  height: 130vh;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0px 40px;
+}
+.grid {
+  display: grid;
+  gap: 12px;
+}
+.allapps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 20px;
+  row-gap: 24px;
+}
+.app img {
+  width: 100%;
+}
+.app {
+  padding: 20px 10px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.075);
+}
+.app-heading {
+  text-align: center;
+  font-size: 20px;
+}
+.app-btn {
+  padding: 6px 10px;
+  font-size: 14px;
+  letter-spacing: 1.2px;
+  background-color: #9775fa;
+  border: none;
+  outline: none;
+  color: white;
+  animation: blinkColors 1s infinite;
+  text-decoration: none;
+}
+@keyframes blinkColors {
+  0% {
+    background: #339af0;
+  } /* Red */
+  33% {
+    background: #9775fa;
+  } /* Green */
+  66% {
+    background: #1c7ed6;
+  } /* Blue */
+  100% {
+    background: #4dabf7;
+  } /* Back to Red */
+}
+
+.clickmebtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sec-heading {
+  font-size: 32px;
+  text-align: center;
+  color: #9775fa;
+  margin-bottom: 32px;
+}
+
+/****responsive*****/
+@media (max-width: 900px) {
+  .allapps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 20px;
+    row-gap: 24px;
+  }
+}
+@media (max-width: 768px) {
+  .allapps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+    row-gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .allapps {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    column-gap: 20px;
+    row-gap: 24px;
+  }
+}
